@@ -13,9 +13,17 @@ export default defineConfig({
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ["three", "@react-three/fiber", "@react-three/drei"],
-          rapier: ["@react-three/rapier"],
+        codeSplitting: {
+          groups: [
+            {
+              name: "three",
+              test: /[\\/]node_modules[\\/](three|@react-three[\\/]fiber|@react-three[\\/]drei)[\\/]/,
+            },
+            {
+              name: "rapier",
+              test: /[\\/]node_modules[\\/]@react-three[\\/]rapier[\\/]/,
+            },
+          ],
         },
       },
     },
